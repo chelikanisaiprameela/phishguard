@@ -1,0 +1,73 @@
+<!-- phishguard website, made by me -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>PhishGuard</title>
+<style>
+/* just some basic styling, nothing fancy */
+body { font-family: Arial; text-align: center; margin-top: 80px; background: #f2f2f2; }
+.box { background: white; width: 400px; margin: auto; padding: 30px; border-radius: 12px; }
+input { width: 90%; padding: 10px; margin: 10px; }
+button { padding: 10px 20px; background: black; color: white; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>PhishGuard</h2>
+<p>paste a link below, i will tell you if its fake or not</p>
+
+<input type="text" id="link" placeholder="paste link here...">
+<br>
+<button onclick="checkLink()">Scan</button>
+<p id="result"></p>
+</div>
+
+<script>
+// main function to check the link
+function checkLink() {
+  let url = document.getElementById("link").value;
+  let score = 0;
+  let reasons = "";
+
+  // no https = not safe
+  if (!url.includes("https")) {
+    score += 30;
+    reasons += "no https found <br>";
+  }
+
+  // long links are mostly hiding something
+  if (url.length > 75) {
+    score += 20;
+    reasons += "link is too long <br>";
+  }
+
+  // @ in link is weird
+  if (url.includes("@")) {
+    score += 20;
+    reasons += "has @ in it <br>";
+  }
+
+  // scam words
+  if (url.includes("free") || url.includes("offer") || url.includes("verify")) {
+    score += 10;
+    reasons += "found a scammy word <br>";
+  }
+
+  let out = document.getElementById("result");
+
+  if (score >= 50) {
+    out.innerHTML = "DANGER - dont click this link <br>Score: " + score + "<br>" + reasons;
+    out.style.color = "red";
+  } else if (score >= 20) {
+    out.innerHTML = "hmm be careful <br>Score: " + score + "<br>" + reasons;
+    out.style.color = "orange";
+  } else {
+    out.innerHTML = "looks safe to me <br>Score: " + score;
+    out.style.color = "green";
+  }
+}
+</script>
+
+</body>
+</html>
